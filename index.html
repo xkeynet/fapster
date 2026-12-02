@@ -218,14 +218,22 @@
   >
 
   <!-- =========================================================
-       GOOGLE TAG MANAGER — FAPSTER
+       GOOGLE ANALYTICS — GA4
        ========================================================= -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PKV8ST9G"></script>
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-P57TKX11EK"
+  ></script>
 
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
     gtag('js', new Date());
+    gtag('config', 'G-P57TKX11EK');
   </script>
 
   <!-- =========================================================
