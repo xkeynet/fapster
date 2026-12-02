@@ -32,9 +32,9 @@
      TOP TWINCH LOGO — VELIKOST A POLOHA
      ========================================================= */
 
-  --topLogoW:110px;      /* ŠÍŘKA LOGA */
-  --topLogoX:2px;        /* VODOROVNĚ: - = DOLEVA / + = DOPRAVA */
-  --topLogoY:0px;       /* SVISLE: - = NAHORU / + = DOLŮ */
+  --topLogoW:100px;      /* ŠÍŘKA LOGA */
+  --topLogoX:0px;        /* VODOROVNĚ: - = DOLEVA / + = DOPRAVA */
+  --topLogoY:2px;       /* SVISLE: - = NAHORU / + = DOLŮ */
 }
 
 /* =========================================================
