@@ -3,7 +3,7 @@
    ========================================================= */
 
 :root {
-  --page-background: #9146FF;
+  --page-background: #00FF8C;
   --page-foreground: #FFFFFF;
 
   --safe-top: env(safe-area-inset-top, 0px);
