@@ -14,7 +14,16 @@
   const HEART_ANIMATION_MS = 2400;
   const HEART_SETTLE_DELAY_MS = 520;
   const HEART_HOLD_MS = 5000;
+  const HEART_BLINK_MS = 100;
+  const HEART_POST_BLINK_MS = 200;
   const SPLIT_EXIT_MS = 1100;
+
+  /* =========================================================
+     HEART ASSETS
+     ========================================================= */
+
+  const HEART_OPEN_SRC = '/assets/logo/twinch-quote.png';
+  const HEART_CLOSED_SRC = '/assets/logo/twinch-quote-2.png';
 
   /* =========================================================
      ELEMENTS
@@ -41,6 +50,21 @@
   let destroyed = false;
 
   const timers = new Set();
+
+  /* =========================================================
+     HEART PRELOAD
+     ========================================================= */
+
+  const heartOpenImage = new Image();
+  const heartClosedImage = new Image();
+
+  heartOpenImage.src = HEART_OPEN_SRC;
+  heartClosedImage.src = HEART_CLOSED_SRC;
+
+  const heartAssetsReady = Promise.all([
+    heartOpenImage.decode(),
+    heartClosedImage.decode()
+  ]).then(() => true).catch(() => false);
 
   /* =========================================================
      TIMER HELPERS
@@ -88,6 +112,48 @@
       'is-exiting',
       'is-hidden'
     );
+
+    heartWhite.src = HEART_OPEN_SRC;
+  };
+
+  /* =========================================================
+     HEART BLINK
+     ========================================================= */
+
+  const blinkHeart = async () => {
+    if (destroyed) {
+      return;
+    }
+
+    const assetsReady = await heartAssetsReady;
+
+    if (destroyed || !assetsReady) {
+      return;
+    }
+
+    heartWhite.src = HEART_CLOSED_SRC;
+
+    await nextFrame();
+
+    if (destroyed) {
+      return;
+    }
+
+    await wait(HEART_BLINK_MS);
+
+    if (destroyed) {
+      return;
+    }
+
+    heartWhite.src = HEART_OPEN_SRC;
+
+    await nextFrame();
+
+    if (destroyed) {
+      return;
+    }
+
+    await wait(HEART_POST_BLINK_MS);
   };
 
   /* =========================================================
@@ -129,6 +195,12 @@
     }
 
     await wait(HEART_HOLD_MS);
+
+    if (destroyed) {
+      return;
+    }
+
+    await blinkHeart();
 
     if (destroyed) {
       return;
