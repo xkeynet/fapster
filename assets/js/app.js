@@ -14,7 +14,7 @@
   const HEART_ANIMATION_MS = 2400;
   const HEART_SETTLE_DELAY_MS = 520;
   const HEART_HOLD_MS = 2000;
-  const HEART_BLINK_MS = 100;
+  const HEART_BLINK_MS = 70;
   const HEART_POST_BLINK_MS = 200;
   const SPLIT_EXIT_MS = 1100;
 
