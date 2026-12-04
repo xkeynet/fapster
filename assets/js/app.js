@@ -13,7 +13,7 @@
 
   const HEART_ANIMATION_MS = 2400;
   const HEART_SETTLE_DELAY_MS = 520;
-  const HEART_HOLD_MS = 5000;
+  const HEART_HOLD_MS = 2000;
   const HEART_BLINK_MS = 100;
   const HEART_POST_BLINK_MS = 200;
   const SPLIT_EXIT_MS = 1100;
@@ -152,8 +152,6 @@
     if (destroyed) {
       return;
     }
-
-    await wait(HEART_POST_BLINK_MS);
   };
 
   /* =========================================================
@@ -194,13 +192,29 @@
       return;
     }
 
+    /* FIRST BLINK */
+
+    await blinkHeart();
+
+    if (destroyed) {
+      return;
+    }
+
     await wait(HEART_HOLD_MS);
 
     if (destroyed) {
       return;
     }
 
+    /* SECOND BLINK */
+
     await blinkHeart();
+
+    if (destroyed) {
+      return;
+    }
+
+    await wait(HEART_POST_BLINK_MS);
 
     if (destroyed) {
       return;
