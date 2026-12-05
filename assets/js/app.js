@@ -48,23 +48,41 @@
      ========================================================= */
 
   let destroyed = false;
+  let heartAssetsReady = false;
 
   const timers = new Set();
+
+  /* =========================================================
+     HEART BLINK LAYER
+     ========================================================= */
+
+  const heartBlink = document.createElement('img');
+
+  heartBlink.className = 'intro__heart intro__heart--blink';
+  heartBlink.alt = '';
+  heartBlink.draggable = false;
+  heartBlink.loading = 'eager';
+  heartBlink.decoding = 'async';
+  heartBlink.setAttribute('aria-hidden', 'true');
+
+  heartStage.appendChild(heartBlink);
 
   /* =========================================================
      HEART PRELOAD
      ========================================================= */
 
-  const heartOpenImage = new Image();
-  const heartClosedImage = new Image();
+  heartWhite.loading = 'eager';
+  heartWhite.src = HEART_OPEN_SRC;
+  heartBlink.src = HEART_CLOSED_SRC;
 
-  heartOpenImage.src = HEART_OPEN_SRC;
-  heartClosedImage.src = HEART_CLOSED_SRC;
-
-  const heartAssetsReady = Promise.all([
-    heartOpenImage.decode(),
-    heartClosedImage.decode()
-  ]).then(() => true).catch(() => false);
+  Promise.all([
+    heartWhite.decode(),
+    heartBlink.decode()
+  ]).then(() => {
+    heartAssetsReady = true;
+  }).catch(() => {
+    heartAssetsReady = false;
+  });
 
   /* =========================================================
      TIMER HELPERS
@@ -109,49 +127,26 @@
       'is-visible',
       'is-entering',
       'is-settled',
+      'is-blinking',
       'is-exiting',
       'is-hidden'
     );
-
-    heartWhite.src = HEART_OPEN_SRC;
   };
 
   /* =========================================================
-     HEART BLINK
+     HEART BLINK ENGINE
      ========================================================= */
 
   const blinkHeart = async () => {
-    if (destroyed) {
+    if (destroyed || !heartAssetsReady) {
       return;
     }
 
-    const assetsReady = await heartAssetsReady;
-
-    if (destroyed || !assetsReady) {
-      return;
-    }
-
-    heartWhite.src = HEART_CLOSED_SRC;
-
-    await nextFrame();
-
-    if (destroyed) {
-      return;
-    }
+    heartStage.classList.add('is-blinking');
 
     await wait(HEART_BLINK_MS);
 
-    if (destroyed) {
-      return;
-    }
-
-    heartWhite.src = HEART_OPEN_SRC;
-
-    await nextFrame();
-
-    if (destroyed) {
-      return;
-    }
+    heartStage.classList.remove('is-blinking');
   };
 
   /* =========================================================
@@ -287,6 +282,8 @@
       destroyed = true;
 
       clearTimers();
+
+      heartStage.classList.remove('is-blinking');
     },
     { once: true }
   );
