@@ -277,6 +277,39 @@ img {
 }
 
 /* =========================================================
+   HEART BLINK ENGINE
+   ========================================================= */
+
+.intro__heart--blink {
+  z-index: 2;
+
+  opacity: 0;
+
+  transform:
+    translate3d(0, 0, 0)
+    rotate(1080deg);
+
+  transition: none;
+  animation: none;
+
+  will-change: opacity;
+}
+
+.intro__heart-stage.is-settled .intro__heart--white {
+  transition: none;
+
+  will-change: opacity;
+}
+
+.intro__heart-stage.is-settled.is-blinking .intro__heart--white {
+  opacity: 0;
+}
+
+.intro__heart-stage.is-settled.is-blinking .intro__heart--blink {
+  opacity: 1;
+}
+
+/* =========================================================
    HEART EXIT
    ========================================================= */
 
